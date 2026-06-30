@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عيد ميلاد مصطفى ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff758c;
+            --secondary: #ff7eb3;
+            --gold: #ffd700;
+            --glass: rgba(255, 255, 255, 0.15);
+            --text: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
+
+        body {
+            background: linear-gradient(135deg, #1a0b16 0%, #4a1435 100%);
+            color: var(--text);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Glassmorphism Card */
+        .glass {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .section {
+            height: 100vh;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .active { display: flex; animation: fadeIn 1s ease; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Password Screen */
+        .auth-container input {
+            padding: 15px;
+            border-radius: 50px;
+            border: none;
+            margin: 10px;
+            width: 250px;
+            text-align: center;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            box-shadow: 0 0 15px rgba(255,117,140,0.5);
+        }
+
+        .btn:hover { transform: scale(1.1); }
+
+        /* Gallery */
+        .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 15px; width: 100%; max-width: 600px; }
+        .img-placeholder { height: 120px; background: rgba(255,255,255,0.1); border-radius: 15px; border: 2px solid var(--gold); }
+
+        /* Animations */
+        .heart { position: absolute; color: var(--primary); animation: float 4s infinite; }
+        @keyframes float { 0% { transform: translateY(0); } 50% { transform: translateY(-20px); } 100% { transform: translateY(0); } }
+
+        #error { color: #ff4d4d; margin-top: 10px; display: none; }
+        
+        /* Fireworks/Confetti Canvas */
+        canvas { position: fixed; top: 0; left: 0; pointer-events: none; }
+    </style>
+</head>
+<body>
+
+    <canvas id="canvas"></canvas>
+
+    <div id="s0" class="section active">
+        <div class="glass auth-container">
+            <h2>أدخل كلمة السر يا مصطفى ❤️</h2>
+            <input type="password" id="passInput" placeholder="كلمة السر...">
+            <button class="btn" onclick="checkPass()">دخول</button>
+            <div id="error">كلمة السر غير صحيحة ❤️</div>
+        </div>
+    </div>
+
+    <div id="s1" class="section">
+        <div class="glass">
+            <h1 id="typewriter1"></h1>
+            <button class="btn" onclick="next(1)">التالي</button>
+        </div>
+    </div>
+
+    <div id="s2" class="section">
+        <div class="glass">
+            <h2 id="typewriter2"></h2>
+            <button class="btn" onclick="next(2)">التالي</button>
+        </div>
+    </div>
+
+    <script>
+        const correctPass = "حبيبي";
+        
+        function checkPass() {
+            const input = document.getElementById('passInput');
+            if (input.value === correctPass) {
+                document.getElementById('s0').classList.remove('active');
+                // Simulate loading
+                setTimeout(() => showSection(1), 500);
+            } else {
+                const err = document.getElementById('error');
+                err.style.display = 'block';
+                input.style.animation = 'shake 0.5s';
+            }
+        }
+
+        function showSection(id) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById('s' + id).classList.add('active');
+            if(id === 1) typeWriter("أهلًا يا صاصا❤️ في حد بيحبك جدًا... وعمل الابليكشن ده مخصوص علشان يفرحك.", "typewriter1");
+            if(id === 2) typeWriter("وجودك في حياتي من أجمل النعم. بحمد ربنا إنك معايا. أنت الأمان والراحة وربنا يخليك ليا ي حبيبي.", "typewriter2");
+        }
+
+        function next(curr) { showSection(curr + 1); }
+
+        function typeWriter(text, elementId) {
+            let i = 0;
+            const el = document.getElementById(elementId);
+            el.innerHTML = "";
+            function typing() {
+                if (i < text.length) {
+                    el.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(typing, 50);
+                }
+            }
+            typing();
+        }
+
+        // Basic Floating Hearts
+        function createHeart() {
+            const h = document.createElement('div');
+            h.innerHTML = '❤️';
+            h.className = 'heart';
+            h.style.left = Math.random() * 100 + 'vw';
+            h.style.top = Math.random() * 100 + 'vh';
+            h.style.fontSize = Math.random() * 20 + 10 + 'px';
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 4000);
+        }
+        setInterval(createHeart, 2000);
+    </script>
+    
+    <style>
+        @keyframes shake { 0%, 100% {transform: translateX(0);} 25% {transform: translateX(-10px);} 75% {transform: translateX(10px);} }
+    </style>
+
+<div id="s3" class="section">
+        <div class="glass" style="max-width: 800px;">
+            <h2 style="margin-bottom: 20px;">ذكرياتنا الجميلة ❤️</h2>
+            <div class="gallery">
+                <img src="images/photo1.jpg" class="gallery-img">
+                <img src="images/photo2.jpg" class="gallery-img">
+                <img src="images/photo3.jpg" class="gallery-img">
+            </div>
+            <button class="btn" style="margin-top: 30px;" onclick="next(3)">التالي</button>
+        </div>
+    </div>
+
+    <div id="s4" class="section">
+        <div class="glass">
+            <p id="typewriter4" style="font-size: 1.5rem; line-height: 2;"></p>
+            <button class="btn" style="margin-top: 20px;" onclick="next(4)">التالي</button>
+        </div>
+    </div>
+
+    <div id="s5" class="section">
+        <div class="glass">
+            <h1 id="counter" style="font-size: 4rem;">3</h1>
+            <button id="surpriseBtn" class="btn" style="display: none;" onclick="startFinale()">جاهز للمفاجأة؟</button>
+        </div>
+    </div>
+
+    <div id="s6" class="section">
+        <div class="glass">
+            <div id="finalContent">
+                <h1>🎉</h1>
+                <p>كل سنة وأنت طيب يا صاصتي ❤️</p>
+                <p>كل سنة وأنت مصدر سعادتي.</p>
+                <p>ربنا يخليك ليا دايمًا.</p>
+                <p>من رءرؤتك ❤️</p>
+                <button class="btn" style="margin-top: 20px;" onclick="alert('شكراً لأنك أجمل نصيب في حياتي ❤️')">اضغط هنا</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Extending the previous script functionality
+        function startCountdown() {
+            let count = 3;
+            const el = document.getElementById('counter');
+            const interval = setInterval(() => {
+                count--;
+                if(count > 0) {
+                    el.innerText = count;
+                } else {
+                    el.style.display = 'none';
+                    document.getElementById('surpriseBtn').style.display = 'inline-block';
+                    clearInterval(interval);
+                }
+            }, 1000);
+        }
+
+        function startFinale() {
+            showSection(6);
+            // Confetti/Balloons could be triggered here via JS library logic or CSS keyframes
+            console.log("Fireworks starting...");
+        }
+
+        // Updated showSection to handle specific logic
+        const originalShow = showSection;
+        showSection = function(id) {
+            originalShow(id);
+            if(id === 4) typeWriter("مهما كانت المسافات... عمرك ما كنت بعيد عن قلبي. بحبك أكتر من أي كلام يقدر يوصف. وأتمنى أفضل معاك العمر كله.", "typewriter4");
+            if(id === 5) startCountdown();
+        }
+    </script>
+</body>
+</html>
